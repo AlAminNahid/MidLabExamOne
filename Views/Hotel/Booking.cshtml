@@ -1,0 +1,45 @@
+@{
+    ViewData["Title"] = "Booking-Page";
+}
+
+<form action="/hotel/booking" method="post">
+    Full Name: 
+    <input type="text" name="guestName" class="form-control" />
+    <span class="text-danger">@Html.ValidationMessage("guestName")</span>
+    <br>
+
+    Email Address: 
+    <input type="text" name="emailAddress" class="form-control" />
+    <span class="text-danger">@Html.ValidationMessage("emailAddress")</span>
+    <br>
+
+    Room-Type: 
+    <input type="radio" name="roomType" value="doublebad"/> Double-Bad
+    <input type="radio" name="roomType" value="singlebad"/> Single-Bad
+    <span class="text-danger">@Html.ValidationMessage("roomType")</span>
+    <br>
+
+    Number of Nights:
+    <input type="text" name="numberNights" class="form-control"/>
+    <span class="text-danger">@Html.ValidationMessage("numberNights")</span>
+    <br>
+
+    Check-In Date:
+    <input type="text" name="checkinDate" class="form-control"/>
+    <span class="text-danger">@Html.ValidationMessage("checkinDate")</span>
+    <br>
+
+    <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+
+@{
+    if(ViewBag.Name != null){
+        <h2>Booking Information: </h2>
+
+        <p>Guest Name: @ViewBag.Name</p>
+        <p>Email Addrss: @ViewBag.Email</p>
+        <p>Room Type: @ViewBag.RoomType</p>
+        <p>Number of Nights: @ViewBag.NumberOfNight</p>
+        <p>Check-In Date: @ViewBag.CheckInDate</p>
+    }
+}
